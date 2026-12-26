@@ -616,6 +616,14 @@ Smoke no emulador: três cards e CTA antes de Mais mercados; toque em Ver todos 
 
 # Workflow Runs
 
+## WFLOW-20261226-PROJECT-HIBERNATION
+
+- Status: em andamento.
+- Escopo: preservar código e dados, comprovar restauração, retirar a infraestrutura dedicada e verificar a cobrança.
+- Procedimento e evidências: [runbook de hibernação e retomada](../operations/project-hibernation.md).
+- MCP: desligamento operacional do endpoint, OAuth e rotinas consumidoras. Preservar catálogo, schemas, permissões, erros e replays. A documentação não muda contratos ou amplia permissões. Retomada com validação em ambiente isolado.
+- Critério de conclusão: backup aberto e restaurado, código de referência publicado no Git, recursos dedicados retirados e cobrança reconciliada.
+
 ## WFLOW-20261106-RELEASE-SOURCE-INTEGRITY
 
 - Tipo: correção de processo/build após regressão real de distribuição Android; integrado à main remota pela PR #191 (`ed018f837c13d35a3a77e9741f5490abe1c28703`).
