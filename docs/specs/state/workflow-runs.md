@@ -623,6 +623,7 @@ Smoke no emulador: três cards e CTA antes de Mais mercados; toque em Ver todos 
 - Procedimento e evidências: [runbook de hibernação e retomada](../operations/project-hibernation.md).
 - MCP: desligamento operacional do endpoint, OAuth e rotinas consumidoras. Preservar catálogo, schemas, permissões, erros e replays. A documentação não muda contratos ou amplia permissões. Retomada com validação em ambiente isolado.
 - Critério de conclusão: backup aberto e restaurado, código de referência publicado no Git, recursos dedicados retirados e cobrança reconciliada.
+- Marco verificado em 26/12/2026: backup de produção aberto e restaurado em PostgreSQL 16, 91 contagens conferidas, ACLs de senha verificadas, 107 assinaturas validadas e smoke FastAPI da revisão implantada aprovado. Deploy automático desabilitado; retirada da AWS e verificação de cobrança em andamento.
 
 ## WFLOW-20261106-RELEASE-SOURCE-INTEGRITY
 

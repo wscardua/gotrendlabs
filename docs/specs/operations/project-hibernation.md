@@ -8,6 +8,25 @@
 - Work in progress, worktrees e stashes ficam no arquivo privado de código. Compare patches com a `main` antes de retomar. A tag da versão implantada identifica o ponto de recuperação e não representa o trabalho local.
 - O recibo de encerramento registra verificações, recursos removidos e dependências ainda mantidas.
 
+## Evidência de recuperação de 26/12/2026
+
+- A tag `archive/production-2026-12-26` aponta para a revisão congelada às 10h44 em Brasília. O deploy automático foi desativado antes do congelamento.
+- O CMS de produção contém 660.018.578 bytes. SHA-256 `d45143aab2dfe7485f5f00c5c1cf51283f0fe3fccf8651ef38dc4ddda7f07829`.
+- O PostgreSQL 16 isolado restaurou objetos, dados, proprietários e ACLs. As 91 contagens por tabela coincidiram e a permissão de atualizar `gotrendlabs_users.password` foi confirmada para FastAPI e negada para Django. No PostgreSQL genérico, a referência de grantor a `rdsadmin` foi traduzida para o administrador local durante a importação das roles; o dump original foi preservado.
+- A revisão implantada, executada com Python 3.12, respondeu 200 em health, feed, detalhe de mercado e status de integridade. O verificador do aplicativo aceitou os 107 eventos do ledger usando as chaves públicas restauradas. A chave TOTP abriu um fator histórico ativo no ambiente isolado.
+- O arquivo do Git inclui histórico, 2 stashes, 10 worktrees com mudanças e 414 arquivos não rastreados. Duas worktrees temporárias já estavam ausentes no inventário; as refs disponíveis constam do bundle. As 57 entradas do checkout original foram preservadas sem integrar alterações pendentes à `main`.
+- O pacote inclui configuração e chave de upload Android, artefatos de release locais, banco local do desenvolvedor em PGDATA após desligamento limpo do PostgreSQL 16 e inventário da infraestrutura AWS em 17 regiões. Valide o banco local físico com a mesma versão major e arquitetura, em cópia descartável.
+- O inventário da AWS e os backups de código, produção, desenvolvimento e assinatura mobile ficam no diretório privado de recuperação, com cópia criptografada ignorada no checkout. O Mac usa FileVault. A chave de recuperação fica no diretório privado, separada da cópia no checkout.
+- Os registros de distribuição das lojas, os domínios e as contas externas podem ser reaproveitados. Revise as credenciais com os provedores antes de voltar a publicar.
+
+A chave pública histórica de verificação está no próprio dump em `integrity_signing_keys` e segue abaixo. Seu fingerprint SHA-256 do DER é `b971f3baf64555002c200d2d34098aa0566da9a796feffae45e4b6145af5124a`.
+
+```text
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEADXQrT0VTqEB2oVnq0GpUzh4inTuUOugTRBuW6ffhsaw=
+-----END PUBLIC KEY-----
+```
+
 ## Pacote privado de recuperação
 
 - `source-worktrees.tar.cms` contém o bundle Git, inventário de refs e worktrees, patches e arquivos locais não ignorados. Verifique o checksum e execute `git bundle verify` antes de recuperar uma branch. Use o `head` registrado em cada pasta de worktree ao aplicar seus patches.
