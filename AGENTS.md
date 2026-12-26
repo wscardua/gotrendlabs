@@ -16,3 +16,7 @@ Por orientação do usuário, o sistema ainda está em desenvolvimento e não ex
 - Antes de substituir uma versão distribuída, comparar seu recibo, funcionalidades e origem com a nova base e verificar worktrees/branches com correções pendentes. Diferenças sem reconciliação impedem liberar a nova versão. Não presumir que estar na main garante conter tudo que foi distribuído anteriormente.
 - Registrar por artefato: commit de origem, versão/build, canal, checksum, validações e pendências. Publicação requer conferir que o artefato selecionado corresponde a esse recibo.
 - Manter testes de regressão dos fluxos corrigidos. No Android, o gate de origem do release bloqueia checkout sujo, branch não integrada e falha ao atualizar a referência remota.
+
+## Backup e retorno
+
+Em todo backup, nova cópia de recuperação ou atualização do plano de retorno do GoTrendLabs, siga o [runbook de hibernação e retomada](docs/specs/operations/project-hibernation.md). Publique o plano atualizado no Git do projeto e guarde uma cópia criptografada dos artefatos novos ou alterados em uma release do repositório privado de backup. Mantenha a chave criptografada e o código de recuperação em repositórios privados separados. Confira os SHA-256 publicados e teste a recuperação com arquivos baixados antes de declarar a cópia concluída.
