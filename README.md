@@ -1,5 +1,7 @@
 # GoTrendLabs
 
+O procedimento de arquivamento e reativação está no [runbook de hibernação](docs/specs/operations/project-hibernation.md).
+
 Google Play — acesso à produção (15/11/2026): solicitação recebida pela Google às12:07 de São Paulo, após autorização do titular. Pedido em análise; Production ainda Inactive, sem rollout público. [Recibo e limites](docs/specs/operations/mobile-play-production-access-20261115.md).
 
 Android1.2.6+20 (15/11/2026): AAB assinado da main, testes/CI/deploy/validações aprovados e envio confirmado ao teste fechado Alpha. Estado Google: Changes in review, quick checks em andamento; disponibilidade final e instalação ainda não confirmadas. Faixa Novo por48h desde a publicação; APK direto do site preservado. [Recibo vigente](docs/specs/testing/mobile-new-publication-release-20-20261115.md).
