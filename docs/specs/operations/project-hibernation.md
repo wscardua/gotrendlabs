@@ -32,8 +32,9 @@ MCowBQYDK2VwAyEADXQrT0VTqEB2oVnq0GpUzh4inTuUOugTRBuW6ffhsaw=
 - Confirmados como removidos a EC2, seu volume EBS, o snapshot EBS do projeto, o RDS, seus 10 snapshots manuais e os backups automáticos associados. A VPC dedicada e os grupos de subnet e parâmetros do RDS também foram eliminados.
 - Foram removidos os seis parâmetros SSM, as duas roles de serviço, o usuário SMTP, as identidades SES do projeto e os alarmes. Os logs CloudWatch syslog e auth foram exportados, autenticados nas duas cópias locais e depois removidos. O bucket temporário para transferência foi excluído.
 - A chave KMS de assinatura está em `PendingDeletion`; a AWS prevê remoção em 02/01/2027. O segredo de produção também foi programado para exclusão com janela de recuperação de sete dias. A verificação de assinaturas históricas usa a chave pública arquivada.
-- Na data deste registro, o único recurso faturável identificado que ainda pertence ao projeto é o Elastic IP `32.199.120.235`, já desassociado. A liberação aguarda a retirada dos apontamentos autoritativos no Registro.br e na Cloudflare. O bucket S3 preexistente armazena backups de outro uso da conta. O provedor OIDC global etiquetado para outro projeto também foi preservado.
-- Depois de liberar o IP, conferir a atualização do Cost Explorer e a fatura subsequente. A conta AWS contém recursos de outros projetos e pode continuar recebendo cobranças próprias desses usos.
+- Por autorização expressa do titular, o Elastic IP `32.199.120.235` foi liberado em 26/12/2026. A consulta após a liberação confirmou que a alocação saiu da conta. Retire qualquer registro DNS ainda associado ao endereço antigo, que pode ser atribuído a terceiros.
+- A consulta nas 17 regiões habilitadas não encontrou reservas EC2 ou RDS ativas ou pendentes. A conta não apresentou Savings Plans ativos ou pendentes. O bucket S3 preexistente armazena backups de outro uso da conta. O provedor OIDC global etiquetado para outro projeto também foi preservado.
+- Conferir a atualização do Cost Explorer e a fatura subsequente. A conta AWS contém recursos de outros projetos e pode continuar recebendo cobranças próprias desses usos.
 
 ## Pacote privado de recuperação
 
