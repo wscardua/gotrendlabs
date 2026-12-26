@@ -625,6 +625,7 @@ Smoke no emulador: três cards e CTA antes de Mais mercados; toque em Ver todos 
 - Critério de conclusão: backup aberto e restaurado, código de referência publicado no Git, recursos dedicados retirados e cobrança reconciliada.
 - Marco verificado em 26/12/2026: backup de produção aberto e restaurado em PostgreSQL 16, 91 contagens conferidas, ACLs de senha verificadas, 107 assinaturas validadas e smoke FastAPI da revisão implantada aprovado. Deploy automático desabilitado; retirada da AWS e verificação de cobrança em andamento.
 - Retirada AWS conferida em 26/12/2026: EC2, EBS, RDS, snapshots, backups automáticos, VPC, CloudWatch, IAM, SES e SSM removidos. KMS e Secrets Manager com exclusão programada. O Elastic IP foi liberado por autorização expressa do titular e a ausência da alocação foi confirmada. A revisão das 17 regiões habilitadas não encontrou reservas EC2/RDS ativas ou pendentes e a conta não apresentou Savings Plans ativos ou pendentes. Restam a conferência do DNS externo e a atualização do faturamento.
+- Recuperação fora do Mac verificada em 26/12/2026: release privada, chave criptografada e código separado no GitHub. Todos os anexos bateram com o manifesto e um arquivo CMS foi aberto com materiais baixados. O runbook e o AGENTS.md registram o envio de cada novo backup ao GitHub privado e os checks de recuperação.
 
 ## WFLOW-20261106-RELEASE-SOURCE-INTEGRITY
 

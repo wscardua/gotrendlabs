@@ -16,7 +16,7 @@
 - A revisão implantada, executada com Python 3.12, respondeu 200 em health, feed, detalhe de mercado e status de integridade. O verificador do aplicativo aceitou os 107 eventos do ledger usando as chaves públicas restauradas. A chave TOTP abriu um fator histórico ativo. O login com MFA e o acesso autenticado à carteira passaram em uma cópia descartável. Os seis testes do adaptador MCP passaram, incluindo descoberta OAuth, autenticação, erros de capacidade e reenvio do spool.
 - O arquivo do Git inclui histórico, 2 stashes, 10 worktrees com mudanças e 414 arquivos não rastreados. Duas worktrees temporárias já estavam ausentes no inventário; as refs disponíveis constam do bundle. As 57 entradas do checkout original foram preservadas sem integrar alterações pendentes à `main`.
 - O pacote inclui configuração e chave de upload Android, artefatos de release locais, banco local do desenvolvedor em PGDATA após desligamento limpo do PostgreSQL 16 e inventário da infraestrutura AWS em 17 regiões. Valide o banco local físico com a mesma versão major e arquitetura, em cópia descartável.
-- O inventário da AWS e os backups de código, produção, desenvolvimento e assinatura mobile ficam no diretório privado de recuperação, com cópia criptografada ignorada no checkout. O Mac usa FileVault. A chave de recuperação fica no diretório privado, separada da cópia no checkout.
+- A release privada `backup-2026-12-26` guarda os 10 arquivos criptografados, o manifesto SHA-256 e o certificado público. Os tamanhos e hashes retornados pelo GitHub coincidiram com as cópias locais. A chave criptografada e o arquivo com o código de recuperação foram versionados em repositórios privados separados. Um arquivo CMS foi aberto usando apenas materiais baixados do GitHub, sem os arquivos locais da chave.
 - Os registros de distribuição das lojas, os domínios e as contas externas podem ser reaproveitados. Revise as credenciais com os provedores antes de voltar a publicar.
 
 A chave pública histórica de verificação está no próprio dump em `integrity_signing_keys` e segue abaixo. Seu fingerprint SHA-256 do DER é `b971f3baf64555002c200d2d34098aa0566da9a796feffae45e4b6145af5124a`.
@@ -40,22 +40,32 @@ MCowBQYDK2VwAyEADXQrT0VTqEB2oVnq0GpUzh4inTuUOugTRBuW6ffhsaw=
 
 - `source-worktrees.tar.cms` contém o bundle Git, inventário de refs e worktrees, patches e arquivos locais não ignorados. Verifique o checksum e execute `git bundle verify` antes de recuperar uma branch. Use o `head` registrado em cada pasta de worktree ao aplicar seus patches.
 - `production.tar.cms` contém o dump PostgreSQL em formato custom, roles sem senhas, inventário do dump, contagens por tabela, ambientes privados, export do Secrets Manager/Parameter Store, estado do host e volumes Docker. Restrinja o acesso a operadores autorizados. O arquivo contém dados pessoais e credenciais históricas.
-- O certificado de arquivo e a chave privada correspondente são necessários para abrir o CMS. Guarde a chave e uma forma de recuperar seu acesso em local separado. O GitHub público guarda referências, procedimentos e somente material próprio para publicação.
-- As cópias locais autorizadas ficam no Mac do operador e na pasta ignorada do checkout. São duas cópias locais. Uma perda do dispositivo pode atingir ambas. Use SHA-256 do recibo para conferir qualquer cópia antes de abrir. Se transferir ou extrair, use armazenamento criptografado com permissão restrita e elimine o material temporário ao terminar.
+- A chave privada criptografada `archive-private.encrypted.pem` fica no repositório privado de backup. O arquivo `recovery-passphrase.txt` fica no repositório privado de recuperação. O índice privado do backup identifica os dois repositórios. A conta GitHub autorizada precisa manter acesso a ambos.
+- As cópias locais no Mac e na pasta ignorada do checkout são cópias adicionais. A release privada e os arquivos de recuperação no GitHub permitem recuperar o projeto após a perda ou formatação do Mac.
 
-Valide a integridade e abra o arquivo usando OpenSSL compatível com CMS AES-256-GCM:
+## Rotina de backup e publicação
+
+1. Identifique o corte com data, SHA implantado, SHA da `main` e refs relevantes. Preserve código e trabalho local pendente, banco, mídias, logs necessários, inventário de infraestrutura, dependências e materiais de assinatura na medida em que se apliquem à recuperação.
+2. Gere a cópia criptografada e um manifesto SHA-256. Registre a versão do plano, as instruções de retorno, o que mudou e o resultado da restauração de teste.
+3. Em cada execução, publique uma cópia dos artefatos novos ou alterados em uma release identificável do repositório **privado** de backup no GitHub. Versione no Git o manifesto, o inventário e a cópia atualizada destes procedimentos. Preserve os pontos de recuperação já publicados, com suas tags e checksums.
+4. Mantenha a chave criptografada no Git do repositório privado de backup e o arquivo com o código no Git de um repositório privado separado. Confira que ambos permanecem privados e com acesso restrito ao titular e aos operadores autorizados. O repositório público recebe o plano e evidências adequadas para publicação.
+5. Confira nome, tamanho e SHA-256 dos anexos publicados. Faça um download autenticado e abra ao menos um arquivo criptografado usando a chave e o código recuperados do GitHub. Antes de desligar produção, restaure também o banco, compare as contagens e rode o smoke da aplicação conforme a seção seguinte. Anote a release, o SHA de origem, os resultados e qualquer verificação pendente.
+
+## Recuperação após formatar ou perder o Mac
+
+Em outro computador, acesse o GitHub com a conta autorizada e baixe o pacote, o certificado público e o manifesto da release privada. Recupere a chave criptografada do repositório de backup e o arquivo com o código do repositório de recuperação. Use um diretório privado e uma versão do OpenSSL com suporte a CMS AES-256-GCM.
 
 ```sh
-shasum -a 256 /caminho/production.tar.cms
 umask 077
+shasum -a 256 -c SHA256SUMS
 openssl cms -decrypt -binary -inform DER \
-  -in /caminho/production.tar.cms \
-  -recip /cofre/archive-cert.pem -inkey /cofre/archive-private.pem \
-  -out /diretorio-protegido/production.tar
-tar -tf /diretorio-protegido/production.tar
+  -in production.tar.cms \
+  -recip archive-cert.pem -inkey archive-private.encrypted.pem \
+  -passin file:recovery-passphrase.txt -out production.tar
+tar -tf production.tar
 ```
 
-Confira a saída bem-sucedida do OpenSSL antes de extrair. Abra somente em ambiente autorizado e isolado.
+Confira o resultado do OpenSSL antes de extrair. Repita a abertura para os arquivos necessários, use um ambiente isolado e remova as cópias temporárias dos dados abertos quando terminar.
 
 ## Restauração e teste
 
@@ -76,7 +86,7 @@ Confira a saída bem-sucedida do OpenSSL antes de extrair. Abra somente em ambie
 
 ## Ordem de desligamento
 
-1. Bloqueie deploys e escritas, identifique o SHA implantado, produza o arquivo final e confira o teste de restauração.
+1. Bloqueie deploys e escritas, identifique o SHA implantado, produza o arquivo final, publique a cópia privada no GitHub e confira o teste de restauração com o material baixado.
 2. Retire os DNS públicos do IP da EC2 antes de liberá-lo. Preserve domínios e DNS independentes da AWS conforme a decisão de renovação. Revise canais de distribuição, automações, webhooks e credenciais de conectores de terceiros.
 3. Exclua a instância, EBS/AMIs exclusivos, Elastic IP, RDS e backups/snapshots exclusivos, infraestrutura de rede, logs/monitoramento, IAM, Secrets Manager e parâmetros depois da restauração. Trate a chave KMS depois do teste de verificação histórica e da análise de dependências de criptografia. Revise recursos globais e outras regiões e deixe os recursos compartilhados identificados.
 4. Confira no Cost Explorer a cobrança diária por serviço, região e tipo de uso e reconcilie a fatura posterior. Recursos de outras aplicações, despesas anteriores e eventuais compromissos da conta devem ser identificados separadamente.
