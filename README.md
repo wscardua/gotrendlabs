@@ -1,6 +1,6 @@
 # GoTrendLabs
 
-O procedimento de arquivamento e reativação está no [runbook de hibernação](docs/specs/operations/project-hibernation.md).
+O GoTrendLabs está em hibernação desde 26/12/2026. A aplicação de produção foi desligada. O [runbook de hibernação](docs/specs/operations/project-hibernation.md) registra o backup, a retirada da infraestrutura e os passos para reativação.
 
 Google Play — acesso à produção (15/11/2026): solicitação recebida pela Google às12:07 de São Paulo, após autorização do titular. Pedido em análise; Production ainda Inactive, sem rollout público. [Recibo e limites](docs/specs/operations/mobile-play-production-access-20261115.md).
 

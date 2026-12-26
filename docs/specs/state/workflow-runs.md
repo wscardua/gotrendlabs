@@ -624,6 +624,7 @@ Smoke no emulador: três cards e CTA antes de Mais mercados; toque em Ver todos 
 - MCP: desligamento operacional do endpoint, OAuth e rotinas consumidoras. Preservar catálogo, schemas, permissões, erros e replays. A documentação não muda contratos ou amplia permissões. Retomada com validação em ambiente isolado.
 - Critério de conclusão: backup aberto e restaurado, código de referência publicado no Git, recursos dedicados retirados e cobrança reconciliada.
 - Marco verificado em 26/12/2026: backup de produção aberto e restaurado em PostgreSQL 16, 91 contagens conferidas, ACLs de senha verificadas, 107 assinaturas validadas e smoke FastAPI da revisão implantada aprovado. Deploy automático desabilitado; retirada da AWS e verificação de cobrança em andamento.
+- Retirada AWS conferida em 26/12/2026: EC2, EBS, RDS, snapshots, backups automáticos, VPC, CloudWatch, IAM, SES e SSM removidos. KMS e Secrets Manager com exclusão programada. Faltam DNS autoritativo, liberação do Elastic IP e verificação de faturamento.
 
 ## WFLOW-20261106-RELEASE-SOURCE-INTEGRITY
 

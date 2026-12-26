@@ -13,7 +13,7 @@
 - A tag `archive/production-2026-12-26` aponta para a revisão congelada às 10h44 em Brasília. O deploy automático foi desativado antes do congelamento.
 - O CMS de produção contém 660.018.578 bytes. SHA-256 `d45143aab2dfe7485f5f00c5c1cf51283f0fe3fccf8651ef38dc4ddda7f07829`.
 - O PostgreSQL 16 isolado restaurou objetos, dados, proprietários e ACLs. As 91 contagens por tabela coincidiram e a permissão de atualizar `gotrendlabs_users.password` foi confirmada para FastAPI e negada para Django. No PostgreSQL genérico, a referência de grantor a `rdsadmin` foi traduzida para o administrador local durante a importação das roles; o dump original foi preservado.
-- A revisão implantada, executada com Python 3.12, respondeu 200 em health, feed, detalhe de mercado e status de integridade. O verificador do aplicativo aceitou os 107 eventos do ledger usando as chaves públicas restauradas. A chave TOTP abriu um fator histórico ativo no ambiente isolado.
+- A revisão implantada, executada com Python 3.12, respondeu 200 em health, feed, detalhe de mercado e status de integridade. O verificador do aplicativo aceitou os 107 eventos do ledger usando as chaves públicas restauradas. A chave TOTP abriu um fator histórico ativo. O login com MFA e o acesso autenticado à carteira passaram em uma cópia descartável. Os seis testes do adaptador MCP passaram, incluindo descoberta OAuth, autenticação, erros de capacidade e reenvio do spool.
 - O arquivo do Git inclui histórico, 2 stashes, 10 worktrees com mudanças e 414 arquivos não rastreados. Duas worktrees temporárias já estavam ausentes no inventário; as refs disponíveis constam do bundle. As 57 entradas do checkout original foram preservadas sem integrar alterações pendentes à `main`.
 - O pacote inclui configuração e chave de upload Android, artefatos de release locais, banco local do desenvolvedor em PGDATA após desligamento limpo do PostgreSQL 16 e inventário da infraestrutura AWS em 17 regiões. Valide o banco local físico com a mesma versão major e arquitetura, em cópia descartável.
 - O inventário da AWS e os backups de código, produção, desenvolvimento e assinatura mobile ficam no diretório privado de recuperação, com cópia criptografada ignorada no checkout. O Mac usa FileVault. A chave de recuperação fica no diretório privado, separada da cópia no checkout.
@@ -26,6 +26,14 @@ A chave pública histórica de verificação está no próprio dump em `integrit
 MCowBQYDK2VwAyEADXQrT0VTqEB2oVnq0GpUzh4inTuUOugTRBuW6ffhsaw=
 -----END PUBLIC KEY-----
 ```
+
+## Retirada AWS em 26/12/2026
+
+- Confirmados como removidos a EC2, seu volume EBS, o snapshot EBS do projeto, o RDS, seus 10 snapshots manuais e os backups automáticos associados. A VPC dedicada e os grupos de subnet e parâmetros do RDS também foram eliminados.
+- Foram removidos os seis parâmetros SSM, as duas roles de serviço, o usuário SMTP, as identidades SES do projeto e os alarmes. Os logs CloudWatch syslog e auth foram exportados, autenticados nas duas cópias locais e depois removidos. O bucket temporário para transferência foi excluído.
+- A chave KMS de assinatura está em `PendingDeletion`; a AWS prevê remoção em 02/01/2027. O segredo de produção também foi programado para exclusão com janela de recuperação de sete dias. A verificação de assinaturas históricas usa a chave pública arquivada.
+- Na data deste registro, o único recurso faturável identificado que ainda pertence ao projeto é o Elastic IP `32.199.120.235`, já desassociado. A liberação aguarda a retirada dos apontamentos autoritativos no Registro.br e na Cloudflare. O bucket S3 preexistente armazena backups de outro uso da conta. O provedor OIDC global etiquetado para outro projeto também foi preservado.
+- Depois de liberar o IP, conferir a atualização do Cost Explorer e a fatura subsequente. A conta AWS contém recursos de outros projetos e pode continuar recebendo cobranças próprias desses usos.
 
 ## Pacote privado de recuperação
 
